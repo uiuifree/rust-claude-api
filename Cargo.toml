@@ -1,0 +1,37 @@
+[package]
+name = "claude-api"
+version = "0.1.0"
+edition = "2021"
+description = "Rust client for the Anthropic Claude API"
+license = "MIT"
+repository = "https://github.com/uiuifree/rust-claude-api"
+keywords = ["anthropic", "claude", "api", "llm", "ai"]
+categories = ["api-bindings", "web-programming::http-client"]
+authors = ["uiuifree"]
+readme = "README.md"
+documentation = "https://docs.rs/claude-api"
+homepage = "https://github.com/uiuifree/rust-claude-api"
+rust-version = "1.75"
+
+[dependencies]
+reqwest = { version = "0.12", features = ["json"] }
+serde = { version = "~1", features = ["derive"] }
+serde_json = "~1"
+tokio = { version = "~1", features = ["time"] }
+
+# streaming feature only
+eventsource-stream = { version = "0.2", optional = true }
+futures-core = { version = "0.3", optional = true }
+futures-util = { version = "0.3", optional = true }
+pin-project-lite = { version = "0.2", optional = true }
+
+[dev-dependencies]
+tokio = { version = "~1", features = ["full"] }
+serde_json = "~1"
+futures-util = "0.3"
+
+[features]
+default = []
+streaming = ["dep:eventsource-stream", "dep:futures-core", "dep:futures-util", "dep:pin-project-lite", "reqwest/stream"]
+files = ["reqwest/multipart"]
+server-tools = []
